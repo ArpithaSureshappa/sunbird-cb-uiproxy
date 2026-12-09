@@ -23,11 +23,20 @@ import { logInfo } from '../utils/logger'
  * The redirect_uri is the same callback the normal login flow uses
  * (/protected/v8/resource/?auth_callback=1); resource.ts lands the user on
  * /page/home by default after the code exchange.
+ *
+ * postLoginRedirect (optional): where to send the user after login instead of /page/home.
+ * It is added to the callback as its own redirect_uri query param, which survives the
+ * code exchange (keycloak-connect only strips auth_callback/state/session_state) and
+ * which resource.ts then redirects to.
  */
-export function buildIgotSpLink(idpClient: string, host: string, state: string): string {
+export function buildIgotSpLink(idpClient: string, host: string, state: string, postLoginRedirect?: string): string {
   // Keycloak OIDC authorization endpoint, derived from the existing auth-server + realm config.
   const loginBaseUrl = `${CONSTANTS.PORTAL_AUTH_SERVER_URL}/realms/${CONSTANTS.KEYCLOAK_REALM}/protocol/openid-connect/auth`
-  const redirectUri = 'https://' + host + CONSTANTS.SAML_SP_REDIRECT_PATH
+  let redirectUri = 'https://' + host + CONSTANTS.SAML_SP_REDIRECT_PATH
+  if (postLoginRedirect) {
+    const separator = redirectUri.includes('?') ? '&' : '?'
+    redirectUri += separator + 'redirect_uri=' + encodeURIComponent(postLoginRedirect)
+  }
   logInfo('saml-test buildIgotSpLink: idpClient=' + idpClient + ' host=' + host
     + ' loginBaseUrl=' + loginBaseUrl + ' redirectUri=' + redirectUri)
   const params = new URLSearchParams()
