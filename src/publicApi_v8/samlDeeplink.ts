@@ -8,7 +8,7 @@ export const samlDeeplink = express.Router()
 
 // Content ids look like do_114590707743064064129. Anything else is rejected so the
 // value can't change the redirect target.
-const COURSE_ID_REGEX = /^do_[A-Za-z0-9_]+$/
+const COURSE_ID_REGEX = /^do_\w+$/
 
 /** After-login destination for the given IdP, '' for the default (/page/home), or null if invalid. */
 function getPostLoginRedirect(idpClient: string, courseId: unknown): string | null {
