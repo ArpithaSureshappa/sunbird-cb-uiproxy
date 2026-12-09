@@ -3099,6 +3099,7 @@ export const API_LIST = {
                 ROLE.MDO_LEADER,
                 ROLE.PROGRAM_COORDINATOR,
                 ROLE.BP_PROGRAM_TRAINER,
+                ROLE.CONTENT_CREATOR,
             ],
         },
         '/proxies/v8/program/v2/batch/getParticipants': {
