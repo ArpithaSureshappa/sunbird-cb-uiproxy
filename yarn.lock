@@ -2081,7 +2081,7 @@ cassandra-driver@^4.10.0:
 
 "cassandra-store@git+https://github.com/KB-iGOT/cassandra-store.git#cbrelease-4.8.28":
   version "5.0.0"
-  resolved "git+ssh://git@github.com/KB-iGOT/cassandra-store.git#8f240ecf31851341e40ab281257eb96041d2e10d"
+  resolved "git+https://github.com/KB-iGOT/cassandra-store.git#8f240ecf31851341e40ab281257eb96041d2e10d"
   integrity sha512-+Gbb4t5ku0XPvwXpz/cR9BXxlCzY6jj+gFNkhbMTE/dNdJn/0dLsZ7ULOGyjqWaehBAwFZg8ai7T0vkrJNT53A==
   dependencies:
     cassandra-driver "3.5.0"
@@ -5388,7 +5388,7 @@ keycloak-connect@^4.0.0-beta.2:
 
 "keycloak-connect@git+https://github.com/KB-iGOT/keycloak-nodejs-connect.git#cbrelease-4.8.35":
   version "6.0.1"
-  resolved "git+ssh://git@github.com/KB-iGOT/keycloak-nodejs-connect.git#a834c00d63ae1f7036faf5b0b06ca85a9e861d1e"
+  resolved "git+https://github.com/KB-iGOT/keycloak-nodejs-connect.git#a834c00d63ae1f7036faf5b0b06ca85a9e861d1e"
   integrity sha512-dRByJugVoAr+5qiuiWy2DL/qvp+Sh2Pq0ETyoy8OK0Nnszo7depeXDB2qQ+IgHHzZ2HU7cX9gxJ8OEDZDHLuKg==
   dependencies:
     jwk-to-pem "^2.0.0"
