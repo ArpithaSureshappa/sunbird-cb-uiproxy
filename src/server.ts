@@ -190,7 +190,7 @@ export class Server {
    * and the user sees access denied.
    */
   private logAuthCallback(req: express.Request, _res: express.Response, next: NextFunction) {
-    if (!req.query || !req.query.auth_callback || !req.query.code) {
+    if (!req.query?.auth_callback || !req.query?.code) {
       next()
       return
     }
